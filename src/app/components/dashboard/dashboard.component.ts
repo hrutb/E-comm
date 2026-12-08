@@ -20,7 +20,7 @@ export class DashboardComponent implements OnInit {
   readonly error = signal('');
   readonly currentPage = signal(1);
   readonly hasNextPage = signal(false);
-  private readonly pageSize = 100;
+  private readonly pageSize = 25;
 
   constructor(private readonly productService: ProductService) {}
 
