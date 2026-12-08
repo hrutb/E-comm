@@ -1,0 +1,68 @@
+<div class="dashboard">
+  <aside class="sidebar">
+    <div class="brand"><span>◈</span><strong>Marketly</strong></div>
+    <nav>
+      <button class="active"><span>⌂</span> Dashboard</button>
+      <button><span>▣</span> Orders <b>12</b></button>
+      <button><span>◇</span> Products</button>
+      <button><span>♙</span> Customers</button>
+      <button><span>▤</span> Analytics</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button><span>⚙</span> Settings</button>
+      <div class="admin"><div>AD</div><span><strong>Alex Davis</strong><small>Administrator</small></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <div><p>Overview</p><h1>Good morning, Alex</h1></div>
+      <div class="actions">
+        <label class="search">⌕ <input #dashboardSearch type="search" placeholder="Search products" [value]="searchText" (input)="setSearch(dashboardSearch.value)" /></label>
+        <button class="bell">♢<i></i></button>
+        <button class="primary">＋ Add product</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <article><div class="stat-icon purple">$</div><div><p>Total revenue</p><strong>$48,290</strong><span class="up">↗ 12.5%</span></div></article>
+      <article><div class="stat-icon orange">◇</div><div><p>Total orders</p><strong>1,842</strong><span class="up">↗ 8.2%</span></div></article>
+      <article><div class="stat-icon blue">♙</div><div><p>Customers</p><strong>12,480</strong><span class="up">↗ 5.7%</span></div></article>
+      <article><div class="stat-icon green">▭</div><div><p>Conversion</p><strong>3.24%</strong><span class="down">↘ 1.1%</span></div></article>
+    </section>
+
+    <section class="product-section">
+      <div class="card-title">
+        <div><p>Catalog</p><h2>Products</h2></div>
+        <span class="result-count">{{ filteredProducts.length }} results</span>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" *ngFor="let product of filteredProducts">
+          <img [src]="product.image" [alt]="product.name" />
+          <div class="product-info">
+            <p>{{ product.category }}</p>
+            <h3>{{ product.name }}</h3>
+            <div><strong>${{ product.price }}</strong><span>{{ product.stock }} in stock</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-products" *ngIf="filteredProducts.length === 0">
+        <h3>No products found</h3>
+        <p>Try searching by product name or category.</p>
+      </div>
+    </section>
+
+    <section class="orders">
+      <div class="card-title"><div><p>Recent orders</p><h2>Latest transactions</h2></div><button>View all →</button></div>
+      <div class="table">
+        <div class="table-head"><span>Order</span><span>Customer</span><span>Product</span><span>Date</span><span>Amount</span><span>Status</span></div>
+        <div class="row"><strong>#10248</strong><span><i class="avatar pink">OH</i>Olivia Hall</span><span>Headphones</span><span>Dec 05</span><strong>$124.00</strong><b class="completed">Completed</b></div>
+        <div class="row"><strong>#10247</strong><span><i class="avatar blue-bg">JM</i>James Miller</span><span>Smart Watch</span><span>Dec 05</span><strong>$249.99</strong><b class="pending">Pending</b></div>
+        <div class="row"><strong>#10246</strong><span><i class="avatar green-bg">SB</i>Sophia Brown</span><span>Running Shoes</span><span>Dec 04</span><strong>$64.50</strong><b class="completed">Completed</b></div>
+        <div class="row"><strong>#10245</strong><span><i class="avatar gold-bg">LW</i>Liam Wilson</span><span>Table Lamp</span><span>Dec 04</span><strong>$42.99</strong><b class="cancelled">Cancelled</b></div>
+      </div>
+    </section>
+  </main>
+</div>

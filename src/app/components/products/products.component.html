@@ -1,0 +1,83 @@
+
+<section class="product-section">
+
+  <div class="title">
+    <div>
+      <p>Catalog</p>
+      <h2>Products</h2>
+    </div>
+
+    <span>{{ products.length }} results</span>
+  </div>
+
+  <!-- Loading condition -->
+  @if (loading) {
+    <div class="empty">
+      <h3>Loading products...</h3>
+    </div>
+  }
+
+  <!-- Error condition -->
+  @else if (error) {
+    <div class="empty">
+      <h3>Backend unavailable</h3>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  <!-- Display products -->
+  @else {
+
+    @if (products.length > 0) {
+
+      <div class="product-grid">
+
+        @for (product of products; track product.id) {
+
+          <article class="product-card">
+
+            <img
+              [src]="product.image"
+              [alt]="product.name"
+            />
+
+            <div class="product-info">
+
+              <p>{{ product.category }}</p>
+
+              <h3>{{ product.name }}</h3>
+
+              <div>
+                <strong>₹{{ product.price }}</strong>
+
+                @if (product.originalPrice > product.price) {
+                  <span class="original-price">
+                    ₹{{ product.originalPrice }}
+                  </span>
+                }
+              </div>
+
+              <small>
+                {{ product.brand }} · {{ product.rating }}★
+              </small>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty">
+        <h3>No products found</h3>
+        <p>Try another search.</p>
+      </div>
+
+    }
+
+  }
+
+</section>

@@ -1,6 +1,6 @@
 # EComm
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.8.
+This project uses Angular 22 with the standalone application bootstrap and Angular CLI build system.
 
 ## Development server
 

@@ -1,0 +1,20 @@
+<header class="shop-header">
+  <div class="header-top">
+    <a class="brand" href="#" aria-label="Shop home">Marketly</a>
+
+    <label class="search-box">
+      <input
+        #searchInput
+        type="search"
+        placeholder="Search products"
+        (input)="onSearch(searchInput.value)" />
+      <button type="button" aria-label="Search">⌕</button>
+    </label>
+
+    <nav class="header-actions" aria-label="Account actions">
+      <a href="#">Account</a>
+      <a href="#">Orders</a>
+      <a class="cart" href="#">Cart <span>0</span></a>
+    </nav>
+  </div>
+</header>
